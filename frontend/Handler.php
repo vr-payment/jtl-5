@@ -295,6 +295,19 @@ final class Handler
 
         $_SESSION['transactionId'] = $createdTransactionId;
 
+        if (VRPaymentHelper::isGdprModeEnabled($this->plugin->getId())) {
+            $_SESSION['orderData'] = $orderData;
+            try {
+                $this->transactionService->updateTransaction($createdTransactionId, true);
+            } catch (\Throwable $e) {
+                VRPaymentHelper::log(
+                    'getRedirectUrlAfterCreatedTransaction: GDPR mode customer data update failed ('
+                    . get_class($e) . ' / HTTP ' . $e->getCode() . '): ' . $e->getMessage()
+                );
+                return VRPaymentHelper::getPluginPageUrl('fail-page');
+            }
+        }
+
         $_SESSION['javascriptUrl'] = $this->apiClient->getTransactionIframeService()
           ->javascriptUrl($spaceId, $createdTransactionId);
         $_SESSION['appJsUrl'] = $this->plugin->getPaths()->getBaseURL() . 'frontend/js/vrpayment-app.js?' . time();
@@ -347,7 +360,9 @@ final class Handler
                 break;
 
             case \PAGE_BESTELLABSCHLUSS:
-                if ($_SESSION['Zahlungsart']?->nWaehrendBestellung ?? null === 1) {
+                if ($this->isSelectedVRPaymentMethod()
+                    && (int)($_SESSION['Zahlungsart']->nWaehrendBestellung ?? 0) === 1
+                ) {
                     $smarty = $args['smarty'];
                     $order = $smarty->getTemplateVars('Bestellung');
 
@@ -372,6 +387,22 @@ final class Handler
                 }
                 break;
         }
+    }
+
+    /**
+     * Whether the payment method the customer selected is one of VRPayment.
+     *
+     * @return bool
+     */
+    private function isSelectedVRPaymentMethod(): bool
+    {
+        $paymentMethod = $_SESSION['Zahlungsart'] ?? null;
+        if (!\is_object($paymentMethod)) {
+            return false;
+        }
+
+        return \strtolower((string)($paymentMethod->cAnbieter ?? '')) === 'vrpayment'
+            || \str_contains(\strtolower((string)($paymentMethod->cModulId ?? '')), 'vrpayment');
     }
 
     /**

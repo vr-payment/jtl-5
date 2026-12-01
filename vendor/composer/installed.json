@@ -2,17 +2,17 @@
     "packages": [
         {
             "name": "vrpayment/sdk",
-            "version": "4.9.2",
-            "version_normalized": "4.9.2.0",
+            "version": "4.9.3",
+            "version_normalized": "4.9.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/vr-payment/php-sdk.git",
-                "reference": "a15f9e829dbf4de8882cb5f49e5e4cf0c8d25ec9"
+                "reference": "45b76c08d1351d9db4a2377ad965d49d792b4478"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vr-payment/php-sdk/zipball/a15f9e829dbf4de8882cb5f49e5e4cf0c8d25ec9",
-                "reference": "a15f9e829dbf4de8882cb5f49e5e4cf0c8d25ec9",
+                "url": "https://api.github.com/repos/vr-payment/php-sdk/zipball/45b76c08d1351d9db4a2377ad965d49d792b4478",
+                "reference": "45b76c08d1351d9db4a2377ad965d49d792b4478",
                 "shasum": ""
             },
             "require": {
@@ -23,7 +23,7 @@
             "require-dev": {
                 "phpunit/phpunit": "~8"
             },
-            "time": "2026-09-16T13:52:08+00:00",
+            "time": "2026-11-02T12:36:30+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -56,7 +56,7 @@
                 "vrpayment"
             ],
             "support": {
-                "source": "https://github.com/vr-payment/php-sdk/tree/4.9.2"
+                "source": "https://github.com/vr-payment/php-sdk/tree/4.9.3"
             },
             "install-path": "../vrpayment/sdk"
         }
